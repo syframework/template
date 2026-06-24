@@ -26,6 +26,39 @@ class TemplateTest extends TestCase {
 			'hello world',
 			$this->template->getRender()
 		);
+
+		$this->template->setContent('{"hello world"}');
+		$this->assertEquals(
+			'hello world',
+			$this->template->getRender()
+		);
+
+		$this->template->setContent("{'hello world'}");
+		$this->assertEquals(
+			'hello world',
+			$this->template->getRender()
+		);
+
+		$this->template->setContent('{FOO}');
+		$this->assertEquals(
+			'{FOO}',
+			$this->template->getRender()
+		);
+
+		$this->template->setContent("const obj = {'key':'value'};");
+		$this->assertEquals(
+			"const obj = {'key':'value'};",
+			$this->template->getRender()
+		);
+
+		$foo = "{'
+			foo
+		'}";
+		$this->template->setContent($foo);
+		$this->assertEquals(
+			$foo,
+			$this->template->getRender()
+		);
 	}
 
 	public function testSetFile() {

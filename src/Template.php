@@ -73,7 +73,7 @@ class Template implements ITemplate {
 
 		$data = $this->blockCached[$block];
 		if (strpos($data, '<!-- BEGIN') !== false) {
-			$reg = "/[ \t]*<!-- BEGIN ([A-Z][A-Z0-9_]*|_[A-Z][A-Z0-9_]*) -->(\s*?\n?\s*.*?\n?\s*)<!-- END \\1 -->\s*?\n?/sm";
+			$reg = "/\s*<!-- BEGIN ([A-Z][A-Z0-9_]*|_[A-Z][A-Z0-9_]*) -->(.*?)<!-- END \\1 -->\s*/sm";
 			$data = preg_replace_callback($reg, array($this, 'getBlockContent'), $data);
 		}
 
@@ -94,7 +94,7 @@ class Template implements ITemplate {
 	 */
 	public function getRender() {
 		if (strpos($this->content, '<!-- BEGIN') !== false) {
-			$reg = "/[ \t]*<!-- BEGIN ([A-Z][A-Z0-9_]*|_[A-Z][A-Z0-9_]*) -->(\s*?\n?\s*.*?\n?\s*)<!-- END \\1 -->\s*?\n?/sm";
+			$reg = "/\s*<!-- BEGIN ([A-Z][A-Z0-9_]*|_[A-Z][A-Z0-9_]*) -->(.*?)<!-- END \\1 -->\s*/sm";
 			$this->content = preg_replace_callback($reg, array($this, 'getBlockContent'), $this->content);
 		}
 
@@ -115,7 +115,7 @@ class Template implements ITemplate {
 	 */
 	private function loadBlock($block) {
 		if (isset($this->blockCached[$block])) return true;
-		$reg = "/[ \t]*<!-- BEGIN $block -->\s*?\n?(\s*.*?\n?)\s*<!-- END $block -->\s*?\n?/sm";
+		$reg = "/\s*<!-- BEGIN $block -->(.*?)<!-- END $block -->\s*/sm";
 		preg_match_all($reg, $this->content, $m);
 
 		if (!isset($m[1][0])) return false;
