@@ -21,6 +21,6 @@
 		}
 	},
 	"scripts": {
-		"test": "phpunit --coverage-text --coverage-filter src tests"
+		"test": "XDEBUG_MODE=coverage phpunit --coverage-text --coverage-filter src tests"
 	}
 }
