@@ -93,17 +93,20 @@ class Template implements ITemplate {
 	 * @return string
 	 */
 	public function getRender() {
-		if (strpos($this->content, '<!-- BEGIN') !== false) {
+		if (strpos((string) $this->content, '<!-- BEGIN') !== false) {
 			$reg = "/\s*<!-- BEGIN ([A-Z][A-Z0-9_]*|_[A-Z][A-Z0-9_]*) -->(.*?)<!-- END \\1 -->\s*/sm";
-			$this->content = preg_replace_callback($reg, array($this, 'getBlockContent'), $this->content);
+			$this->content = preg_replace_callback($reg, array($this, 'getBlockContent'), (string) $this->content);
 		}
 
 		$varkeys = array_keys($this->vars);
 		$varvals = array_map(function($v) {return (is_null($v) ? $v : str_replace(array('\\', '$'), array('\\\\', '\$'), $v));}, array_values($this->vars));
 		$search = array_map(function($v) {return '/(?:{' . preg_quote($v) . '(?:\/[^{}\r\n]*)*})|(?:{"' . preg_quote($v) . '"})/';}, $varkeys);
-		$res = preg_replace($search, $varvals, $this->content);
+		$res = preg_replace($search, $varvals, (string) $this->content);
+		if (is_null($res)) return '';
 		$res = preg_replace('/{(?:[A-Z][A-Z0-9_]*|_[A-Z][A-Z0-9_]*)\/([^{}\r\n]*)}/', '$1', $res);
+		if (is_null($res)) return '';
 		$res = preg_replace('/{\"([^\t\r\n{}"]+)\"}/', '$1', $res);
+		if (is_null($res)) return '';
 		return $res;
 	}
 

@@ -104,4 +104,11 @@ class PhpTemplateTest extends TestCase {
 		);
 	}
 
+	public function testGetRenderReturnsAString() {
+		$this->assertSame('', $this->template->getRender());
+
+		$this->template->setContent('hello world');
+		$this->assertIsString($this->template->getRender());
+	}
+
 }

@@ -68,7 +68,7 @@ class PhpTemplate implements ITemplate {
 			unlink($this->file);
 		}
 
-		return $content;
+		return $content === false ? '' : $content;
 	}
 
 }
